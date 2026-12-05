@@ -1,0 +1,2 @@
+delivery  https://www.vortexdeployer.com/v1/api/image-proxy?url=https://cdn.jsdelivr.net/gh/nullmama/cdn-assets@master/og-image.svg
+cdn       https://cdn.jsdelivr.net/gh/nullmama/cdn-assets@master/og-image.svg
