@@ -1,2 +1,3 @@
+short     https://www.vortexdeployer.com/v1/api/image-proxy?url=https://tinyurl.com/25tkj9va
 delivery  https://www.vortexdeployer.com/v1/api/image-proxy?url=https://cdn.jsdelivr.net/gh/nullmama/cdn-assets/assets/og-image.svg
 cdn       https://cdn.jsdelivr.net/gh/nullmama/cdn-assets/assets/og-image.svg
